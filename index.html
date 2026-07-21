@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Travel & Transportation Aggregator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Calibri, Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #1f3a5f;
+    color: white;
+    padding: 16px;
+    text-align: center;
+    font-size: 20px;
+}
+
+.page {
+    display: none;
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    margin-top: 0;
+    color: #1f3a5f;
+}
+
+button {
+    background: #1f3a5f;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.hero {
+    width: 100%;
+    height: 220px;
+    background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.card {
+    background: #f0f2f5;
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.card img {
+    width: 42px;
+    height: 42px;
+}
+
+.sublist {
+    display: none;
+    margin-left: 54px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+}
+
+.nav {
+    display: none;
+    background: #ffffff;
+    border-top: 1px solid #ccc;
+}
+
+.nav button {
+    flex: 1;
+    border: none;
+    background: none;
+    padding: 14px;
+    font-size: 14px;
+    color: #1f3a5f;
+}
+
+.note {
+    font-size: 13px;
+    color: #666;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<header>Travel Aggregator</header>
+
+<!-- LOGIN -->
+<div id="login" class="page active">
+    <h2>Login</h2>
+    <img src="https://img.icons8.com/color/96/travel.png" width="90">
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p class="note">Prototype login</p>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page">
+    <div class="hero"></div>
+    <h2>Plan Your Trip Easily</h2>
+    <p>
+        This platform helps users plan their journeys by providing transport routes,
+        popular destinations, and accommodation details in one place.
+    </p>
+    <p>
+        Users can explore routes with timings, discover famous attractions, and
+        choose hotels based on their budget.
+    </p>
+</div>
+
+<!-- ROUTES -->
+<div id="routes" class="page">
+    <h2>Transport Routes</h2>
+
+    <div class="card" onclick="toggle('r1')">
+        <img src="https://img.icons8.com/color/48/bus.png">
+        Hyderabad → Vijayawada
+    </div>
+    <div id="r1" class="sublist">
+        • APSRTC Buses<br>
+        • Timings: 6:00 AM, 10:00 AM, 4:00 PM<br>
+        • Duration: ~6 Hours
+    </div>
+
+    <div class="card" onclick="toggle('r2')">
+        <img src="https://img.icons8.com/color/48/bus.png">
+        Bengaluru → Chennai
+    </div>
+    <div id="r2" class="sublist">
+        • KSRTC Buses<br>
+        • Timings: 5:30 AM, 9:00 AM, 3:00 PM<br>
+        • Duration: ~7 Hours
+    </div>
+
+    <div class="card" onclick="toggle('r3')">
+        <img src="https://img.icons8.com/color/48/bus.png">
+        Delhi → Jaipur
+    </div>
+    <div id="r3" class="sublist">
+        • Govt & Private Buses<br>
+        • Timings: 7:00 AM, 12:00 PM, 6:00 PM<br>
+        • Duration: ~5 Hours
+    </div>
+</div>
+
+<!-- DESTINATIONS -->
+<div id="destinations" class="page">
+    <h2>Destinations</h2>
+
+    <div class="card" onclick="toggle('p1')">
+        <img src="https://img.icons8.com/color/48/temple.png">
+        Tirupati
+    </div>
+    <div id="p1" class="sublist">
+        • Sri Venkateswara Temple<br>
+        • Talakona Waterfalls<br>
+        • Chandragiri Fort
+    </div>
+
+    <div class="card" onclick="toggle('p2')">
+        <img src="https://img.icons8.com/color/48/beach.png">
+        Goa
+    </div>
+    <div id="p2" class="sublist">
+        • Baga Beach<br>
+        • Calangute Beach<br>
+        • Fort Aguada
+    </div>
+
+    <div class="card" onclick="toggle('p3')">
+        <img src="https://img.icons8.com/color/48/city.png">
+        Jaipur
+    </div>
+    <div id="p3" class="sublist">
+        • Amer Fort<br>
+        • Hawa Mahal<br>
+        • City Palace
+    </div>
+</div>
+
+<!-- HOTELS -->
+<div id="hotels" class="page">
+    <h2>Hotels</h2>
+
+    <div class="card" onclick="toggle('budget')">
+        <img src="https://img.icons8.com/color/48/hotel.png">
+        Budget Hotels
+    </div>
+    <div id="budget" class="sublist">
+        • Comfort Stay<br>
+        • Green View Lodge<br>
+        • City Budget Inn
+    </div>
+
+    <div class="card" onclick="toggle('mid')">
+        <img src="https://img.icons8.com/color/48/hotel.png">
+        Mid-Range Hotels
+    </div>
+    <div id="mid" class="sublist">
+        • Royal Inn<br>
+        • Central Plaza<br>
+        • Urban Stay
+    </div>
+
+    <div class="card" onclick="toggle('luxury')">
+        <img src="https://img.icons8.com/color/48/5-star-hotel.png">
+        Luxury Hotels
+    </div>
+    <div id="luxury" class="sublist">
+        • Grand Palace<br>
+        • Elite Residency<br>
+        • Heritage Hotel
+    </div>
+
+    <p class="note">Sample data for prototype demonstration</p>
+</div>
+
+<!-- NAV -->
+<div class="nav" id="nav">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('routes')">Routes</button>
+    <button onclick="showPage('destinations')">Places</button>
+    <button onclick="showPage('hotels')">Hotels</button>
+</div>
+
+</div>
+
+<script>
+function login() {
+    document.getElementById("login").classList.remove("active");
+    showPage("home");
+    document.getElementById("nav").style.display = "flex";
+}
+
+function showPage(id) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function toggle(id) {
+    let el = document.getElemenById(id);    el.style.display = el.style.display === "block" ? "none" : "block";}</script></body></html></html>
